@@ -1,4 +1,4 @@
-// Sidebar active link
+// Sidebar nav active state
 const allSideMenu = document.querySelectorAll('#sidebar .side-menu.top li a');
 allSideMenu.forEach(item => {
 	item.addEventListener('click', function () {
@@ -7,54 +7,44 @@ allSideMenu.forEach(item => {
 	});
 });
 
-// Toggle Sidebar
-const menuBar = document.querySelector('#content nav .bx.bx-menu');
+// Toggle sidebar
+const menuBtn = document.getElementById('menuBtn');
 const sidebar = document.getElementById('sidebar');
-menuBar.addEventListener('click', function () {
-	sidebar.classList.toggle('hide');
+menuBtn.addEventListener('click', () => sidebar.classList.toggle('hide'));
+
+// Responsive sidebar default
+if (window.innerWidth < 768) sidebar.classList.add('hide');
+window.addEventListener('resize', () => {
+	if (window.innerWidth < 768) sidebar.classList.add('hide');
 });
 
-// Search bar on mobile
-const searchButton = document.querySelector('#content nav form .form-input button');
-const searchButtonIcon = document.querySelector('#content nav form .form-input button .bx');
-const searchForm = document.querySelector('#content nav form');
+// Search on mobile
+const searchForm = document.getElementById('searchForm');
+const searchBtn = document.getElementById('searchBtn');
+const searchInput = document.getElementById('searchInput');
 
-searchButton.addEventListener('click', function (e) {
+searchBtn.addEventListener('click', function (e) {
 	if (window.innerWidth < 576) {
 		e.preventDefault();
 		searchForm.classList.toggle('show');
-		searchButtonIcon.classList.toggle('bx-search');
-		searchButtonIcon.classList.toggle('bx-x');
+		if (!searchForm.classList.contains('show')) searchInput.value = '';
 	}
 });
-
-window.addEventListener('resize', function () {
-	if (this.innerWidth > 576) {
-		searchForm.classList.remove('show');
-		searchButtonIcon.classList.add('bx-search');
-		searchButtonIcon.classList.remove('bx-x');
-	}
-	if (this.innerWidth < 768) {
-		sidebar.classList.add('hide');
-	}
+window.addEventListener('resize', () => {
+	if (window.innerWidth > 576) searchForm.classList.remove('show');
 });
-
-if (window.innerWidth < 768) sidebar.classList.add('hide');
 
 // Dark mode
-const switchMode = document.getElementById('switch-mode');
-switchMode.addEventListener('change', function () {
+document.getElementById('switch-mode').addEventListener('change', function () {
 	document.body.classList.toggle('dark', this.checked);
 });
 
-// Tabs: AL-MAAX SEC / PRI
-const tabBtns = document.querySelectorAll('.tab-btn');
-tabBtns.forEach(btn => {
+// Attendance tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
 	btn.addEventListener('click', function () {
-		tabBtns.forEach(b => b.classList.remove('active'));
+		document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
 		btn.classList.add('active');
-		const target = btn.dataset.tab;
 		document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-		document.getElementById('tab-' + target).classList.add('active');
+		document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
 	});
 });
